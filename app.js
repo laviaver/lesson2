@@ -17,7 +17,7 @@ app.use(express.json());
 // Rate limiting
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: Number(process.env.RATE_LIMIT_MAX) || 100, // raise only for load testing
   standardHeaders: true,
   legacyHeaders: false,
   message: { status: 429, error: "Too many requests. Please try again later." },
